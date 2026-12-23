@@ -11,7 +11,7 @@ variable "aws_profile" {
 variable "project_name" {
   description = "Prefix used for resource names"
   type        = string
-  default     = "elisra"
+  default     = "eks-keda"
 }
 
 variable "vpc_cidr" {

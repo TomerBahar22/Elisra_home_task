@@ -13,13 +13,13 @@ variable "aws_profile" {
 variable "project_name" {
   description = "Prefix used for resource names"
   type        = string
-  default     = "elisra"
+  default     = "eks-keda"
 }
 
 variable "cluster_name" {
   description = "Name of the EKS cluster"
   type        = string
-  default     = "elisra-eks"
+  default     = "eks-keda"
 }
 
 variable "kubernetes_version" {
