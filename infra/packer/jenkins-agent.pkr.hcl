@@ -26,7 +26,7 @@ variable "subnet_id" {
 
 variable "project_name" {
   type    = string
-  default = "elisra"
+  default = "eks-keda"
 }
 
 locals {

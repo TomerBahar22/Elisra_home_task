@@ -1,12 +1,12 @@
-# Elisra Home Task
-Two parts: Jenkins jobs that build, push and verify containers, and a weather app on Kubernetes with a queue and autoscaling.
+# Event-Driven Autoscaling on EKS
+A weather app on Amazon EKS that scales its workers on RabbitMQ queue length with KEDA, plus a private Jenkins setup that builds, scans and deploys containers on on-demand EC2 agents. In a 40-user load test, the consumers scaled from **1 to 7** and back to 1.
 
-| Part | What | Status |
-|---|---|---|
-| **A** | Jenkins jobs created with **Job DSL**: build, scan and push a Flask app and an Nginx reverse proxy, then deploy and verify them | ✅ |
-| **B** | Weather app on **EKS** with a **RabbitMQ** queue, autoscaled by **KEDA** on queue length | ✅ **https://weather.tomerbahar.click** |
+| Part | What |
+|---|---|
+| **A** | Jenkins jobs created with **Job DSL**: build, scan and push a Flask app and an Nginx reverse proxy, then deploy and verify them |
+| **B** | Weather app on **EKS** with a **RabbitMQ** queue, autoscaled by **KEDA** on queue length |
 
-Everything runs on AWS, built with Terraform (official modules) and Packer.
+Everything runs on AWS, built with Terraform (official modules) and Packer. The environment is created on demand, so there is no permanent live demo.
 
 ```
 infra/core/     Terraform: VPC, Jenkins controller, agent prerequisites
@@ -64,7 +64,7 @@ flowchart LR
 
 ```bash
 # Infrastructure
-ssh-keygen -t rsa -b 4096 -m PEM -f ~/.ssh/elisra-jenkins-agent-rsa -N ""
+ssh-keygen -t rsa -b 4096 -m PEM -f ~/.ssh/eks-keda-jenkins-agent -N ""
 cd infra/core   && terraform init && terraform apply     # copy terraform.tfvars.example first
 cd ../packer    && packer init . && packer build -var-file=agent.pkrvars.hcl .
 cd ../eks       && terraform init && terraform apply     # set domain_name
